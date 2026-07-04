@@ -1,0 +1,227 @@
+body {
+  font-family: "Cairo", sans-serif;
+  background-color: #f7f9fb;
+}
+#medicationSuggestions::-webkit-scrollbar,
+#userSuggestions::-webkit-scrollbar,
+#pharmacySuggestions::-webkit-scrollbar {
+  display: none;
+}
+#medicationSuggestions,
+#userSuggestions,
+#pharmacySuggestions {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+input:disabled,
+select:disabled,
+button:disabled {
+  background-color: #e5e7eb;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+/* Multi-select pharmacy style */
+.pharmacy-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+.ql-container {
+  font-family: "Cairo", sans-serif !important;
+  font-size: 16px;
+}
+.ql-tooltip {
+  z-index: 9999 !important;
+}
+.ql-picker-options {
+  z-index: 9999 !important;
+}
+
+.animated-card {
+  background: #07182e;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* شعاع الضوء اللي بيلف */
+.animated-card::before {
+  content: "";
+  position: absolute;
+  width: 120px; /* عرض خط الضوء */
+  height: 200%; /* الطول عشان يغطي الكارت وهو بيلف */
+  background-image: linear-gradient(
+    180deg,
+    rgb(0, 183, 255),
+    rgb(255, 48, 255)
+  );
+  animation: rotBGimg 3s linear infinite;
+  transition: all 0.2s linear;
+
+  /* سر التوسيط عشان يلف حوالين المركز بالظبط */
+  left: 50%;
+  top: 50%;
+  margin-left: -60px; /* نص العرض */
+  margin-top: -100%; /* نص الطول */
+  transform-origin: center;
+}
+
+@keyframes rotBGimg {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* الطبقة الغامقة اللي بتداري قلب الكارت وتسيب الأطراف بس */
+.animated-card::after {
+  content: "";
+  position: absolute;
+  background: #07182e;
+  inset: 4px; /* سُمك إطار الضوء */
+  border-radius: 16px;
+  z-index: 1; /* مهم جداً عشان يغطي الضوء من جوه */
+}
+
+/* تأثير الماوس */
+.animated-card:hover::before {
+  background-image: linear-gradient(180deg, rgb(81, 255, 0), purple);
+  animation: rotBGimg 3.5s linear infinite;
+}
+
+/* رفع المحتوى (الأيقونة والنص) فوق كل ده */
+.animated-card > div,
+.animated-card > h3,
+.animated-card > p {
+  z-index: 2;
+  position: relative;
+}
+
+/* إجبار أزرار القائمة الجانبية على الترتيب الأفقي دائماً */
+aside nav button:not(.hidden) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important; /* المسافة بين الأيقونة والنص */
+}
+
+/* منع الأيقونة من الانضغاط أو تغيير حجمها */
+aside nav button svg {
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+/* شريط تمرير عصري وفخم (Premium Scrollbar) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* لون رمادي ناعم */
+  border-radius: 10px;
+  border: 2px solid #f8fafc; /* بيعمل مساحة وهمية حوالين الشريط */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8; /* يغمق شوية عند مرور الماوس */
+}
+
+/* لتنعيم كل حركات النظام (Scroll & Animations) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* تأثير دخول رسائل التنبيه العصرية (Premium Toast) */
+.premium-toast {
+  bottom: -100px; /* مكانها الأساسي تحت الشاشة */
+}
+
+.premium-toast:not(.hidden) {
+  animation: slideUpToast 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes slideUpToast {
+  0% {
+    bottom: -50px;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    bottom: 24px;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   تجميل الجداول (Premium Data Tables)
+========================================= */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100%;
+  border-radius: 16px; /* حواف ناعمة جداً للجدول */
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* ترويسة الجدول */
+thead th {
+  background-color: #f8fafc !important; /* لون رمادي فاتح جداً */
+  color: #475569 !important;
+  font-weight: 800 !important;
+  padding: 1.25rem 1rem !important; /* مسافات أوسع ومريحة */
+  border-bottom: 2px solid #e2e8f0 !important;
+  letter-spacing: 0.5px;
+}
+
+/* صفوف الجدول */
+tbody tr {
+  transition: all 0.2s ease-in-out;
+  background-color: #ffffff;
+}
+
+/* تأثير مرور الماوس على الصف */
+tbody tr:hover {
+  background-color: #f8fafc !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+  transform: translateY(-1px); /* بروز خفيف جداً للصف */
+  position: relative;
+  z-index: 10;
+}
+
+/* الخلايا */
+tbody td {
+  padding: 1rem !important;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+/* إزالة الخط من آخر صف */
+tbody tr:last-child td {
+  border-bottom: none;
+}
